@@ -1,0 +1,55 @@
+7,9c7,8
+< # Reads: Data/processed/02_, 03_, 05_, 10_, 11_, 12_*.csv.
+< # Writes: Data/processed/13_, 14_*.csv; Manuscript/Figures/fig3_*, fig4_*_as_published.svg, figS7b_ to figS9b_*_as_published.png.
+< # Paper: Figs. 3, 4; SI Figs. S7b, S8a, S8b, S9a, S9b.
+---
+> # Updated version (see REPLICATION.md); reads the updated 03, 05 and 12 files.
+> # Writes: Data/processed/13_, 14_*_updated.csv; Manuscript/Figures/fig3_*, fig4_*_updated.svg, figS7b_ to figS9b_*_updated.png.
+68c67
+< rcb <- read_csv(here("Data", "processed", "03_rcbquantities.csv"))
+---
+> rcb <- read_csv(here("Data", "processed", "03_rcbquantities_updated.csv"))
+71c70
+< r10_rcb19902020 <- read_csv(here("Data", "processed", "05_r10_rcb19902020gtco2ffi.csv")) 
+---
+> r10_rcb19902020 <- read_csv(here("Data", "processed", "05_r10_rcb19902020gtco2ffi_updated.csv")) 
+77c76
+< r10_exp_heatwave_emf <- read_csv(here("Data", "processed", "12_r10_exp_heatwave_emf.csv"))
+---
+> r10_exp_heatwave_emf <- read_csv(here("Data", "processed", "12_r10_exp_heatwave_emf_updated.csv"))
+113c112
+< write_csv(r10_curpol_curpledge_impren_rcbyear, here("Data", "processed", "13_r10_curpol_curpledge_impren_rcbyear.csv"))
+---
+> write_csv(r10_curpol_curpledge_impren_rcbyear, here("Data", "processed", "13_r10_curpol_curpledge_impren_rcbyear_updated.csv"))
+149c148
+< write_csv(r10_curpol_curpledge_impren_debt, here("Data", "processed", "14_r10_curpol_curpledge_impren_debt.csv"))
+---
+> write_csv(r10_curpol_curpledge_impren_debt, here("Data", "processed", "14_r10_curpol_curpledge_impren_debt_updated.csv"))
+229c228
+< ggsave(here("Manuscript", "Figures", "fig3_overshoot_responsibility_as_published.svg"),
+---
+> ggsave(here("Manuscript", "Figures", "fig3_overshoot_responsibility_updated.svg"),
+277c276
+< ggsave(here("Manuscript", "Figures", "figS8a_overshoot_responsibility_over_time_as_published.png"),
+---
+> ggsave(here("Manuscript", "Figures", "figS8a_overshoot_responsibility_over_time_updated.png"),
+327c326
+< ggsave(here("Manuscript", "Figures", "figS7b_remaining_budgets_curpol_curpledge_as_published.png"),
+---
+> ggsave(here("Manuscript", "Figures", "figS7b_remaining_budgets_curpol_curpledge_updated.png"),
+357c356
+< ggsave(here("Manuscript", "Figures", "figS8b_responsibility_curpol_vs_curpledge_as_published.png"),
+---
+> ggsave(here("Manuscript", "Figures", "figS8b_responsibility_curpol_vs_curpledge_updated.png"),
+407c406
+< ggsave(here("Manuscript", "Figures", "fig4_heatwave_exposure_drawdown_as_published.svg"),
+---
+> ggsave(here("Manuscript", "Figures", "fig4_heatwave_exposure_drawdown_updated.svg"),
+478c477
+< ggsave(here("Manuscript", "Figures", "figS9a_drawdown_obligations_total_as_published.png"),
+---
+> ggsave(here("Manuscript", "Figures", "figS9a_drawdown_obligations_total_updated.png"),
+620c619
+< ggsave(here("Manuscript", "Figures", "figS9b_drawdown_obligations_per_capita_as_published.png"),
+---
+> ggsave(here("Manuscript", "Figures", "figS9b_drawdown_obligations_per_capita_updated.png"),

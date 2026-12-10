@@ -1,0 +1,76 @@
+7,11c7,10
+< # Reads: Data/processed/02_, 03_, 05_*.csv; Data/raw/pathways/ar6_all/ar6_all_co2ffi.csv.
+< # Writes: Data/processed/06_ to 08_*.csv; Manuscript/Figures/fig2_*_as_published.svg, figS3_*, figS4a to figS4c *_as_published.png,
+< #   Data/processed/ar6_regional/ar6_drawdown_obligations_*_as_published.png (regional drawdown figures, not in the paper);
+< #   Data/processed/unused/ar6_regional/ar6_cumulative_paths_*.png (not used by the paper).
+< # Paper: Fig. 2; SI Figs. S3, S4a to S4c.
+---
+> # Updated version (see REPLICATION.md); debts counted from 2020; reads the updated 03 and 05 files.
+> # Writes: Data/processed/08_*_updated.csv; Manuscript/Figures/fig2_*_updated.svg, figS4a to figS4c *_updated.png,
+> #   Data/processed/ar6_regional/ar6_drawdown_obligations_*_updated.png. Files identical to the published run go to
+> #   Data/processed/unused/ (not used by the paper).
+60c59
+< r10_rcb19902020 <- read_csv(here("Data", "processed", "05_r10_rcb19902020gtco2ffi.csv"))
+---
+> r10_rcb19902020 <- read_csv(here("Data", "processed", "05_r10_rcb19902020gtco2ffi_updated.csv"))
+74c73
+< rcb <- read_csv(here("Data", "processed", "03_rcbquantities.csv"))
+---
+> rcb <- read_csv(here("Data", "processed", "03_rcbquantities_updated.csv"))
+197c196
+< write_csv(r10_ar6_co2ffi_processed_scaled_long, here("Data", "processed", "06_r10_ar6_gtco2ffi_processed_scaled.csv"))
+---
+> write_csv(r10_ar6_co2ffi_processed_scaled_long, here("Data", "processed", "unused", "06_r10_ar6_gtco2ffi_processed_scaled_updated.csv"))
+222c221
+< ggsave(here("Manuscript", "Figures", "figS3_ar6_harmonisation.png"),
+---
+> ggsave(here("Data", "processed", "unused", "figS3_ar6_harmonisation_updated.png"),
+247,248c246,247
+<               paste0("ar6_cumulative_paths_",
+<                      str_replace(str_to_lower(str_remove(region, pattern = " ")), fixed("+"), "_plus"), ".png")),
+---
+>               paste0("ar6_cumulative_paths_", 
+>                      str_replace(str_to_lower(str_remove(region, pattern = " ")), fixed("+"), "_plus"), "_updated.png")),
+255c254
+<   write_csv(here("Data", "processed", "07_r10_ar6_gtco2ffi_processed_scaled_cmltv.csv"))
+---
+>   write_csv(here("Data", "processed", "unused", "07_r10_ar6_gtco2ffi_processed_scaled_cmltv_updated.csv"))
+259c258,269
+< r10_carbondebt_2100 <- r10_ar6_co2ffi_processed_scaled_cmltv %>% 
+---
+> # CORRECTION (audit, Dec 2026): the regional budget read below is the budget
+> # remaining at the start of 2020 (allocation minus CO2-FFI 1990-2019, script 01),
+> # but the cumulative emissions above start in 2022, so 2020-2021 emissions were
+> # never deducted. Here cumulative emissions run from 2020, as in script 06.
+> # The Fig S3 harmonisation comparison above keeps its 2022 start.
+> r10_ar6_co2ffi_cmltv_from2020 <- r10_ar6_co2ffi_processed_scaled_long %>% 
+>   filter(year >= 2020) %>% 
+>   group_by(model, scen, r10, peakyearbin, netzeroyearbin, pkyearbin, nzyearbin) %>% 
+>   summarise(terr_GtCO2FFI_cmltv = sum(terr_GtCO2FFI), .groups = "drop") %>% 
+>   semi_join(r10_ar6_co2ffi_processed_scaled_cmltv %>% ungroup() %>% distinct(model, scen), by = c("model", "scen"))
+> 
+> r10_carbondebt_2100 <- r10_ar6_co2ffi_cmltv_from2020 %>% 
+270c280
+< write_csv(r10_carbondebt_2100, here("Data", "processed", "08_r10_ar6_carbondebt_2100_gtco2ffi.csv"))
+---
+> write_csv(r10_carbondebt_2100, here("Data", "processed", "08_r10_ar6_carbondebt_2100_gtco2ffi_updated.csv"))
+343c353
+< ggsave(filename = here("Manuscript", "Figures", "fig2_net_zero_carbon_debt_as_published.svg"),
+---
+> ggsave(filename = here("Manuscript", "Figures", "fig2_net_zero_carbon_debt_updated.svg"),
+387c397
+< ggsave(plot = fig2asi, filename = here("Manuscript", "Figures", "figS4a_carbon_debt_by_budget_as_published.png"),
+---
+> ggsave(plot = fig2asi, filename = here("Manuscript", "Figures", "figS4a_carbon_debt_by_budget_updated.png"),
+446c456
+< ggsave(plot = fig2bsi, filename = here("Manuscript", "Figures", "figS4b_drawdown_vs_responsibility_as_published.png"),
+---
+> ggsave(plot = fig2bsi, filename = here("Manuscript", "Figures", "figS4b_drawdown_vs_responsibility_updated.png"),
+487c497
+< ggsave(plot = fig2csi, filename = here("Manuscript", "Figures", "figS4c_drawdown_by_timeframe_as_published.png"),
+---
+> ggsave(plot = fig2csi, filename = here("Manuscript", "Figures", "figS4c_drawdown_by_timeframe_updated.png"),
+535c545
+<   ggsave(filename = here("Data", "processed", "ar6_regional", paste0("ar6_drawdown_obligations_", tolower(i), "_as_published.png")),
+---
+>   ggsave(filename = here("Data", "processed", "ar6_regional", paste0("ar6_drawdown_obligations_", tolower(i), "_updated.png")),

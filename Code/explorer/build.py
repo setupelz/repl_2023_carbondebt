@@ -2,7 +2,7 @@
 
 Iterates over all input combinations (temperature goal x start year x scenario
 x capability) and calls fair-shares to allocate remaining carbon budgets across
-the IAMC R10 regions. Inputs are the three CSVs in Data/explorer/. Run from
+the IAMC R10 regions. Inputs are the three CSVs in Data/raw/explorer/. Run from
 this folder with `uv run python build.py` (uv resolves fair-shares from GitHub).
 """
 
@@ -24,7 +24,7 @@ from fair_shares.library.allocations.budgets.per_capita import (
 # Paths
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA_RAW = ROOT / "Data" / "explorer"
+DATA_RAW = ROOT / "Data" / "raw" / "explorer"
 SITE_OUT = ROOT / "site" / "assets"
 SITE_OUT.mkdir(parents=True, exist_ok=True)
 
@@ -37,7 +37,7 @@ SITE_OUT.mkdir(parents=True, exist_ok=True)
 def _load_rcbs() -> tuple[list[dict], dict]:
     """Return (temperature_goals, source_meta).
 
-    Values come from Data/explorer/rcbs.yaml, a pinned copy of the
+    Values come from Data/raw/explorer/rcbs.yaml, a pinned copy of the
     fair-shares library's data/rcbs/rcbs.yaml (Lamboll et al. 2023).
     """
     rcbs_path = DATA_RAW / "rcbs.yaml"
@@ -99,8 +99,8 @@ HIST_END_YEAR = 2022  # last year of historical emissions before scenarios kick 
 
 
 def load_raw():
-    """Load the three input datasets from Data/explorer/."""
-    indicators = pd.read_csv(DATA_RAW / "allindicators.csv")
+    """Load the three input datasets from Data/raw/explorer/."""
+    indicators = pd.read_csv(DATA_RAW / "allindicators.csv.gz")
     indicators["start_year"] = indicators["start_year"].astype(int)
     indicators["end_year"] = indicators["end_year"].astype(int)
 

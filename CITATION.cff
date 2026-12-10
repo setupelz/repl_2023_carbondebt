@@ -2,12 +2,11 @@ cff-version: 1.2.0
 message: "If you use this archive, cite the paper below and the archive by its Zenodo DOI."
 title: "Replication archive: Using net-zero carbon debt to track climate overshoot responsibility"
 type: software
-version: 1.0.1
-date-released: 2026-09-10
+version: 1.1.0
 license: MIT
 repository-code: https://github.com/setupelz/repl_2023_carbondebt
-url: https://github.com/setupelz/repl_2023_carbondebt/releases
-doi: 10.5281/zenodo.22686501
+url: https://doi.org/10.5281/zenodo.14915595
+doi: 10.5281/zenodo.14915595
 authors:
   - family-names: Pelz
     given-names: Setu

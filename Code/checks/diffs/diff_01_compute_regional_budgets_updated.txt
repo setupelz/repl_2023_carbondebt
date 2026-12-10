@@ -1,0 +1,47 @@
+7,9c7,10
+< # Reads: Data/raw/countrygroups/, Data/raw/equity_data/ (GCB 2023, WDI, population, SSP2).
+< # Writes: Data/processed/01_ to 05_*.csv; Manuscript/Figures/figS2a_*_as_published.png, figS2b_*_as_published.png.
+< # Paper: SI Figs. S2a, S2b; budgets used by Figs. 2 to 4.
+---
+> # Updated version (see REPLICATION.md); total budget with CO2-FFI 2020 to 2022.
+> # Reads: as 01_compute_regional_budgets.R.
+> # Writes: Data/processed/03_, 04_, 05_*_updated.csv; Manuscript/Figures/figS2a_*_updated.png, figS2b_*_updated.png;
+> #   Data/processed/unused/01_, 02_*_updated.csv (identical to the published run, not used by the paper).
+278c279
+< write_csv(iso3c_missing, here("Data", "processed", "01_iso3c_miss_to_agg_row.csv"))
+---
+> write_csv(iso3c_missing, here("Data", "processed", "unused", "01_iso3c_miss_to_agg_row_updated.csv"))
+426c427
+< analysis_datasets %>% write_csv(here("Data", "processed", "02_iso3c_indicators.csv"))
+---
+> analysis_datasets %>% write_csv(here("Data", "processed", "unused", "02_iso3c_indicators_updated.csv"))
+431c432,433
+< # updated 2023 value (247Gt) and adding all CO2 emissions from 2020-2022 (117Gt) 
+---
+> # updated 2023 value (247Gt) and adding CO2-FFI emissions from 2020-2022 (Friedlingstein et al. 2023), as described in the Methods;
+> # the published version added all CO2 emissions from 2020-2022 (117Gt) 
+433c435,436
+< rcb2020_nz = 247 + 117
+---
+> rcb2020_nz = 247 + emiss_gtco2 %>% filter(year %in% 2020:2022, iso3c == "WLD") %>% summarise(terr_GtCO2FFI = sum(terr_GtCO2FFI)) %>% pull()
+> cat("CO2-FFI 2020-2022 (GtCO2):", rcb2020_nz - 247, "\n")
+466c469
+<           here("Data", "processed", "03_rcbquantities.csv"))
+---
+>           here("Data", "processed", "03_rcbquantities_updated.csv"))
+627c630
+<   write_csv(here("Data", "processed", "04_iso3c_rcb19902020gtco2ffi.csv"))
+---
+>   write_csv(here("Data", "processed", "04_iso3c_rcb19902020gtco2ffi_updated.csv"))
+719c722
+< ggsave(here("Manuscript", "Figures", "figS2b_regional_budgets_per_capita_as_published.png"),
+---
+> ggsave(here("Manuscript", "Figures", "figS2b_regional_budgets_per_capita_updated.png"),
+746c749
+< ggsave(here("Manuscript", "Figures", "figS2a_regional_budgets_as_published.png"),
+---
+> ggsave(here("Manuscript", "Figures", "figS2a_regional_budgets_updated.png"),
+754c757
+<   write_csv(here("Data", "processed", "05_r10_rcb19902020gtco2ffi.csv"))
+---
+>   write_csv(here("Data", "processed", "05_r10_rcb19902020gtco2ffi_updated.csv"))

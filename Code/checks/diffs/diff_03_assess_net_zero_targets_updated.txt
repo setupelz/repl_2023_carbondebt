@@ -1,0 +1,19 @@
+7,9c7,8
+< # Reads: Data/processed/02_, 04_*.csv; Data/raw/pathways/nz_targets/.
+< # Writes: Data/processed/09_nztargetyears.csv; Manuscript/Figures/figS5_net_zero_target_coverage_as_published.png.
+< # Paper: SI Fig. S5.
+---
+> # Updated version (see REPLICATION.md); reads the updated 04 file.
+> # Writes: Data/processed/09_nztargetyears_updated.csv; Manuscript/Figures/figS5_net_zero_target_coverage_updated.png.
+45c44
+< rcb <- read_csv(here("Data", "processed", "04_iso3c_rcb19902020gtco2ffi.csv")) %>% 
+---
+> rcb <- read_csv(here("Data", "processed", "04_iso3c_rcb19902020gtco2ffi_updated.csv")) %>% 
+168c167
+< ggsave(here("Manuscript", "Figures", "figS5_net_zero_target_coverage_as_published.png"),
+---
+> ggsave(here("Manuscript", "Figures", "figS5_net_zero_target_coverage_updated.png"),
+174c173
+<   write_csv(here("Data", "processed", "09_nztargetyears.csv"), na = "")
+---
+>   write_csv(here("Data", "processed", "09_nztargetyears_updated.csv"), na = "")

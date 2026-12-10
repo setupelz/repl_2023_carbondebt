@@ -1,86 +1,64 @@
-# ipython checkpoints
-*.ipynb_checkpoints/
-
-# History files
+# R and RStudio
 .Rhistory
 .Rapp.history
-
-# Session Data files
 .RData
 .RDataTmp
-
-# User-specific files
 .Ruserdata
-
-# Example code in package build process
-*-Ex.R
-
-# Output files from R CMD build
-/*.tar.gz
-
-# Output files from R CMD check
-/*.Rcheck/
-
-# RStudio files
-.Rproj.user/
-
-# produced vignettes
-vignettes/*.html
-vignettes/*.pdf
-
-# OAuth2 token, see https://github.com/hadley/httr/releases/tag/v0.3
-.httr-oauth
-
-# knitr and R markdown default cache directories
-*_cache/
-/cache/
-
-# Temporary files created by R markdown
-*.utf8.md
-*.knit.md
-
-# R Environment Variables
 .Renviron
-
-# pkgdown site
-docs/
-
-# translation temp files
-po/*~
-
-# RStudio Connect folder
-rsconnect/
-
-# Mac
-.DS_Store
-
-# Python environment for FaIR
-/fair
-
-# Large files
-Data/processed/*
-replication_nzcdebt_pnas.zip
-
-# macOS
-.DS_Store
-
-# Local Python environment for FaIR (see environment.yml)
-fair/
-
-# RStudio
 .Rproj.user/
+*_cache/
+logs/*.RData
 
-# Attached to the GitHub release instead (see Data/MANIFEST.md5): pipeline
-# outputs and the five largest inputs
-Data/processed/*
-Data/equity_data/SspDb_country_data_2013-06-12.csv
-Data/equity_data/GMST_response_1851-2022.csv
-Data/pathways/nz_targets/EMISSIONS_ANNUAL_1830-2022.csv
-Data/impacts/nc_lifetime_exposure_new_heatwavedarea.nc4
-Data/impacts/nc_cohort_sizes.nc4
+# renv: track renv.lock, renv/activate.R and .Rprofile only
+renv/library/
+renv/staging/
+renv/sandbox/
+renv/local/
+renv/python/
 
-# Explorer build environment
+# Python environments (rebuilt from Code/requirements-fair.txt)
+__pycache__/
+*.py[cod]
+.venv-fair/
+fair/
 Code/explorer/.venv/
+*.ipynb_checkpoints/
 
-# Keep the outputs folder note even though the outputs are release assets
-!Data/processed/README.Rmd
+# Local and author-only material
+_not_for_release/
+_local/
+logs/
+Rplots.pdf
+
+# Third-party data not redistributed (download step or extract, see Data/README.md)
+Data/raw/pathways/ar6_all/ar6_all_co2ffi.csv
+Data/raw/pathways/ar6_all/AR6_Scenarios_Database_*
+Data/raw/equity_data/SspDb_country_data_2013-06-12.csv
+Data/raw/pathways/nz_targets/Analysis_update_ImplementationProgress_EGR2023_master_finalUpdateCheck.xlsx
+# RCMIP download cache of Code/checks/check_bunkers_ssp1_rcmip.py
+Data/raw/rcmip/
+
+# Intermediate files: rebuilt by run_all.sh; checksums in Data/MANIFEST.md5
+Data/processed/*.csv
+
+# Inputs over 20 MB: Code/00_download_inputs.py fetches them (checksums in Data/MANIFEST.md5)
+Data/raw/equity_data/GMST_response_1851-2022.csv
+Data/raw/impacts/nc_lifetime_exposure_new_heatwavedarea.nc4
+Data/raw/impacts/nc_cohort_sizes.nc4
+Data/raw/pathways/nz_targets/EMISSIONS_ANNUAL_1830-2022.csv
+# SI section 7 inputs (empirical-zec, pinned commit; the emissions array is AR6-derived)
+Data/raw/removal_efficacy/
+# Explorer input, stored gzipped (allindicators.csv.gz)
+Data/raw/explorer/allindicators.csv
+
+# Archives and OS files
+*.zip
+/*.tar.gz
+.DS_Store
+__MACOSX/
+
+# Script outputs the paper does not use
+Data/processed/unused/
+
+# FaIR notebook re-run (run_all.sh --fair); compared with Data/raw/ by Code/checks/check_fair_rerun.py
+Data/processed/fair_rerun/

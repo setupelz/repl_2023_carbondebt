@@ -1,0 +1,35 @@
+7,9c7,8
+< # Reads: Data/processed/02_*.csv; Data/raw/impacts/*.nc4 (downloaded by 00_download_inputs.py).
+< # Writes: Data/processed/12_r10_exp_heatwave_emf.csv; Manuscript/Figures/figS10a, figS10b, figS11 *_as_published.png.
+< # Paper: SI Figs. S10a, S10b, S11; heatwave exposure in Fig. 4.
+---
+> # Updated version (see REPLICATION.md); heatwave exposure for REMIND-MAgPIE only.
+> # Writes: Data/processed/12_r10_exp_heatwave_emf_updated.csv; Manuscript/Figures/figS10a, figS10b, figS11 *_updated.png.
+101c100
+<   filter(case %in% c("A", "E", "IMP-REN")) %>% 
+---
+>   filter(case %in% c("A", "E", "IMP-REN"), model == "REMIND-MAgPIE") %>% # Model used to match IMP-REN
+138c137
+< ggsave(here("Manuscript", "Figures", "figS10a_heatwave_exposure_by_quantile_as_published.png"),
+---
+> ggsave(here("Manuscript", "Figures", "figS10a_heatwave_exposure_by_quantile_updated.png"),
+155c154
+<   geom_density(aes(x = add), bins = 30) +
+---
+>   geom_density(aes(x = add)) +
+179c178
+<   geom_density(aes(x = emf), bins = 30) +
+---
+>   geom_density(aes(x = emf)) +
+195c194
+< ggsave(here("Manuscript", "Figures", "figS10b_heatwave_exposure_increase_as_published.png"),
+---
+> ggsave(here("Manuscript", "Figures", "figS10b_heatwave_exposure_increase_updated.png"),
+273c272
+< ggsave(here("Manuscript", "Figures", "figS11_heatwave_exposure_vs_impren_as_published.png"),
+---
+> ggsave(here("Manuscript", "Figures", "figS11_heatwave_exposure_vs_impren_updated.png"),
+283c282
+< write_csv(exp_heatwave_r10_emf_impren, here("Data", "processed", "12_r10_exp_heatwave_emf.csv"))
+---
+> write_csv(exp_heatwave_r10_emf_impren, here("Data", "processed", "12_r10_exp_heatwave_emf_updated.csv"))
