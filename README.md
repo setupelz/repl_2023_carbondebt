@@ -1,5 +1,9 @@
 # Using net-zero carbon debt to track climate overshoot responsibility
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22686501.svg)](https://doi.org/10.5281/zenodo.22686501)
+
+This audited version, archived on Zenodo: https://doi.org/10.5281/zenodo.22686501 (all versions).
+
 Replication archive for:
 
 > Pelz, S., Ganti, G., Lamboll, R., Grant, L., Smith, C., Pachauri, S., Rogelj, J.,
